@@ -1,0 +1,16 @@
+{% extends 'blog_app/base.html' %}
+
+{% block content %}
+<h2>Your Notifications</h2>
+
+{% for notification in notifications %}
+    <p>
+        {% if not notification.read %}<strong>NEW:</strong> {% endif %}
+        {{ notification.message }} - 
+        <a href="{{ notification.url }}">View</a> | 
+        <a href="{% url 'mark_as_read' notification.id %}">Mark as Read</a>
+    </p>
+{% empty %}
+    <p>No notifications.</p>
+{% endfor %}
+{% endblock %}

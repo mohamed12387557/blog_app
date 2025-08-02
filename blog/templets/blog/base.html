@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blog Application</title>
+</head>
+<body>
+    <h1><a href="{% url 'post_list' %}">My Blog</a></h1>
+
+    {% if user.is_authenticated %}
+        <p>Welcome, {{ user.username }} | <a href="{% url 'logout' %}">Logout</a> | <a href="{% url 'notifications' %}">Notifications</a></p>
+    {% else %}
+        <p><a href="{% url 'login' %}">Login</a> | <a href="{% url 'register' %}">Register</a></p>
+    {% endif %}
+
+    <hr>
+    {% block content %}
+    {% endblock %}
+</body>
+</html>
